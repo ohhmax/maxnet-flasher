@@ -1,0 +1,26 @@
+{
+  "name": "MAXNET FLASHER",
+  "status": "available",
+  "status_message": "",
+  "github_repo": "ohhmax/maxnet-flasher",
+  "version": "3.7.752",
+  "min_supported_version": "3.7.752",
+  "blocked_versions": [],
+  "force_update": true,
+  "update_title": "Update Available",
+  "update_message": "A newer version of MAXNET FLASHER is ready. Please download the latest version to continue.",
+  "release_date": "2027-01-02",
+  "download_url": "https://github.com/ohhmax/maxnet-flasher/releases/latest/download/app-release.apk",
+  "size": "131.8 MB",
+  "min_android": "12+",
+  "sha256": "c292dfb26cf64b070c535a217f4054097ee2fbfac0489eb8178654183da32d8e",
+  "support_url": "https://t.me/the_max_lab",
+  "models": {
+    "mtk": [
+      "MT7986A"
+    ],
+    "qcom": [
+      "IPQ9574"
+    ]
+  }
+}

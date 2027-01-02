@@ -1,0 +1,148 @@
+name: Auto Update app.json and docs on Release
+
+on:
+  release:
+    types: [published, edited, released]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (leave blank for latest release)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-release-docs
+  cancel-in-progress: true
+
+jobs:
+  update-manifest:
+    if: github.event_name == 'workflow_dispatch' || (github.event.release.draft == false && github.event.release.prerelease == false)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Download release APK and update docs/app.json + docs/index.html
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_TAG: ${{ github.event.release.tag_name }}
+          INPUT_TAG: ${{ github.event.inputs.tag }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+
+          # Resolve release metadata (works for release events and manual workflow_dispatch)
+          TARGET_TAG="${INPUT_TAG:-${EVENT_TAG:-}}"
+          if [ -n "$TARGET_TAG" ]; then
+            REL_JSON=$(gh release view "$TARGET_TAG" --repo "$REPO" --json tagName,publishedAt,isDraft,isPrerelease,assets)
+          else
+            REL_JSON=$(gh release view --repo "$REPO" --json tagName,publishedAt,isDraft,isPrerelease,assets)
+          fi
+
+          TAG=$(echo "$REL_JSON" | python3 -c "import json,sys; print(json.load(sys.stdin).get('tagName',''))")
+          IS_DRAFT=$(echo "$REL_JSON" | python3 -c "import json,sys; print(str(json.load(sys.stdin).get('isDraft',False)).lower())")
+          IS_PRE=$(echo "$REL_JSON" | python3 -c "import json,sys; print(str(json.load(sys.stdin).get('isPrerelease',False)).lower())")
+          PUB_AT=$(echo "$REL_JSON" | python3 -c "import json,sys; print(json.load(sys.stdin).get('publishedAt',''))")
+
+          if [ -z "$TAG" ]; then
+            echo "::warning::No published release tag found."
+            exit 0
+          fi
+          if [ "$IS_DRAFT" = "true" ] || [ "$IS_PRE" = "true" ]; then
+            echo "Skipping draft/prerelease tag: $TAG"
+            exit 0
+          fi
+
+          # Prefer maxnet-flasher-latest.apk; otherwise pick the first .apk asset attached to the release
+          ASSET_NAME=$(echo "$REL_JSON" | python3 -c "
+          import json, sys
+          assets = json.load(sys.stdin).get('assets', [])
+          names = [a['name'] for a in assets]
+          if 'maxnet-flasher-latest.apk' in names:
+              print('maxnet-flasher-latest.apk')
+          else:
+              apks = [n for n in names if n.lower().endswith('.apk')]
+              print(apks[0] if apks else '')
+          ")
+          if [ -z "$ASSET_NAME" ]; then
+            echo "::warning::No .apk asset attached yet in release $TAG. Skipping update until APK is uploaded."
+            exit 0
+          fi
+
+          mkdir -p /tmp/rel_apk
+          gh release download "$TAG" --repo "$REPO" --pattern "$ASSET_NAME" --dir /tmp/rel_apk
+          APK_PATH="/tmp/rel_apk/$ASSET_NAME"
+          SHA256=$(sha256sum "$APK_PATH" | awk '{print $1}')
+          BYTES=$(stat -c %s "$APK_PATH")
+          SIZE_MB=$(python3 -c "print(f'{$BYTES/(1024*1024):.1f} MB')")
+          SIZE_COMPACT=$(python3 -c "print(f'{$BYTES/(1024*1024):.1f}MB')")
+          VERSION="${TAG#v}"
+          VERSION="${VERSION#V}"
+          REL_DATE="${PUB_AT%%T*}"
+          if [ -z "$REL_DATE" ]; then
+            REL_DATE=$(date -u +%F)
+          fi
+          DL_URL="https://github.com/${REPO}/releases/latest/download/${ASSET_NAME}"
+
+          python3 - "$REPO" "$VERSION" "$REL_DATE" "$DL_URL" "$SIZE_MB" "$SIZE_COMPACT" "$SHA256" <<'PY'
+          import json, re, sys
+          from pathlib import Path
+
+          repo, ver, rdate, url, size_mb, size_compact, sha = sys.argv[1:8]
+
+          # 1) Update docs/app.json (also auto-locks all older app versions via min_supported_version + force_update)
+          app_path = Path("docs/app.json")
+          cfg = json.loads(app_path.read_text(encoding="utf-8"))
+          cfg["github_repo"] = repo
+          cfg["status"] = "available"
+          cfg["status_message"] = ""
+          cfg["version"] = ver
+          cfg["min_supported_version"] = ver
+          cfg["force_update"] = True
+          cfg["release_date"] = rdate
+          cfg["download_url"] = url
+          cfg["size"] = size_mb
+          cfg["sha256"] = sha
+          app_path.write_text(json.dumps(cfg, indent=2) + "\n", encoding="utf-8")
+          print(f"Updated docs/app.json -> v{ver} | min={ver} | force_update=true | {rdate} | {size_mb} | {sha}")
+
+          # 2) Sync static SEO/title/social/JSON-LD fields in docs/index.html (for crawlers & Telegram/WhatsApp previews)
+          html_path = Path("docs/index.html")
+          if html_path.exists():
+              html = html_path.read_text(encoding="utf-8")
+              replacements = [
+                  (r"(<title>MAXNET FLASHER v)[^<\s]+( - Android Router Utility</title>)", rf"\g<1>{ver}\g<2>"),
+                  (r'(<meta name="description" content="Download MAXNET FLASHER v)[^\s"]+', rf"\g<1>{ver}"),
+                  (r'(<meta property="og:title" content="MAXNET FLASHER v)[^\s"]+', rf"\g<1>{ver}"),
+                  (r'(<meta property="og:image:alt" content="MAXNET FLASHER v)[^\s"]+', rf"\g<1>{ver}"),
+                  (r'(<meta name="twitter:title" content="MAXNET FLASHER v)[^\s"]+', rf"\g<1>{ver}"),
+                  (r'(<meta name="twitter:image:alt" content="MAXNET FLASHER v)[^\s"]+', rf"\g<1>{ver}"),
+                  (r'("softwareVersion":\s*")[^"]+(")', rf"\g<1>{ver}\g<2>"),
+                  (r'("fileSize":\s*")[^"]+(")', rf"\g<1>{size_compact}\g<2>"),
+                  (r'("downloadUrl":\s*")[^"]+(")', rf"\g<1>{url}\g<2>"),
+              ]
+              total = 0
+              for pat, rep in replacements:
+                  html, n = re.subn(pat, rep, html)
+                  total += n
+              html_path.write_text(html, encoding="utf-8")
+              print(f"Updated docs/index.html -> {total} metadata field(s) synced to v{ver}")
+          PY
+
+      - name: Commit updated docs/app.json and docs/index.html
+        run: |
+          if git diff --quiet docs/app.json docs/index.html; then
+            echo "docs/app.json and docs/index.html are already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/app.json docs/index.html
+          git commit -m "-"
+          git pull --rebase origin main
+          git push origin main

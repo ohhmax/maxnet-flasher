@@ -1,0 +1,1051 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>MAXNET FLASHER v3.7.752 - Android Router Utility</title>
+  <meta name="description" content="Download MAXNET FLASHER v3.7.752 for Android 12+. Simple app to update, back up, restore, and recover supported MT7986A (MTK) and IPQ9574 (QCOM) routers. Support: t.me/the_max_lab" />
+  <meta name="keywords" content="MAXNET FLASHER, MAXNET Android app, router utility APK, Wi-Fi router backup, MTK QCOM, MT7986A, IPQ9574, the_max_lab" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="author" content="MAXNET" />
+  <meta name="theme-color" content="#0B0B0D" id="theme-meta" />
+  <link rel="canonical" href="https://ohhmax.github.io/maxnet-flasher/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="image_src" href="https://ohhmax.github.io/maxnet-flasher/og-image.png" />
+
+  <!-- Open Graph (WhatsApp, Telegram, Discord, Facebook, LinkedIn, iMessage) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="MAXNET FLASHER" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://ohhmax.github.io/maxnet-flasher/" />
+  <meta property="og:title" content="MAXNET FLASHER v3.7.752 - Android Router Utility" />
+  <meta property="og:description" content="Update, back up, restore, and recover supported MT7986A (MTK) and IPQ9574 (QCOM) routers directly from your Android phone." />
+  <meta property="og:image" content="https://ohhmax.github.io/maxnet-flasher/og-image.png" />
+  <meta property="og:image:secure_url" content="https://ohhmax.github.io/maxnet-flasher/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="MAXNET FLASHER v3.7.752 - Update, back up, restore and recover supported routers from Android" />
+
+  <!-- X / Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MAXNET FLASHER v3.7.752 - Android Router Utility" />
+  <meta name="twitter:description" content="Simple router utility for Android 12+. Support: https://t.me/the_max_lab" />
+  <meta name="twitter:image" content="https://ohhmax.github.io/maxnet-flasher/og-image.png" />
+  <meta name="twitter:image:alt" content="MAXNET FLASHER v3.7.752 banner" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "MAXNET FLASHER",
+        "operatingSystem": "Android 12+",
+        "applicationCategory": "UtilitiesApplication",
+        "softwareVersion": "3.7.752",
+        "fileSize": "131.8MB",
+        "isAccessibleForFree": true,
+        "downloadUrl": "https://github.com/ohhmax/maxnet-flasher/releases/latest/download/app-release.apk",
+        "image": "https://ohhmax.github.io/maxnet-flasher/og-image.png",
+        "supportUrl": "https://t.me/the_max_lab",
+        "copyrightHolder": { "@type": "Organization", "name": "MAXNET" },
+        "copyrightYear": 2027,
+        "description": "Android utility for backup, restore, maintenance, and recovery of supported MT7986A and IPQ9574 routers."
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to Install MAXNET FLASHER",
+        "step": [
+          { "@type": "HowToStep", "position": 1, "name": "Download APK", "text": "Tap the download button above and let the file finish saving." },
+          { "@type": "HowToStep", "position": 2, "name": "Install on Android", "text": "Open the downloaded file and allow installs from your browser." },
+          { "@type": "HowToStep", "position": 3, "name": "Connect & scan", "text": "Join your router Wi-Fi, open the app, and swipe down to scan." }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #FBF9F5;
+      --surface: #FFFFFF;
+      --line: #E6E0D6;
+      --text: #181614;
+      --muted: #666159;
+      --orange: #E05A0D;
+      --bolt: #FF8238;
+      --on-orange: #FFFFFF;
+      --led: #16A34A;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, system-ui, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0B0B0D;
+        --surface: #141418;
+        --line: #23232A;
+        --text: #F4F3EF;
+        --muted: #96948E;
+        --orange: #FF7A2F;
+        --bolt: #FFB067;
+        --on-orange: #0B0B0D;
+        --led: #22C55E;
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: clip;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+    }
+    a, button {
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      color: inherit;
+    }
+    a:focus-visible, button:focus-visible {
+      outline: 2px solid var(--orange);
+      outline-offset: 2px;
+    }
+    a:focus:not(:focus-visible), button:focus:not(:focus-visible) {
+      outline: none;
+    }
+
+    /* Top centered sticky Hindi header (no top bar, no progress bar!) */
+    .ausp {
+      position: sticky;
+      top: 0;
+      z-index: 45;
+      background: var(--bg);
+      text-align: center;
+      font-size: 8.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--orange);
+      line-height: 1;
+      padding: max(7px, env(safe-area-inset-top)) 12px 6px;
+      user-select: none;
+    }
+    .hero-ver {
+      margin: 6px 0 0;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--orange);
+      letter-spacing: 0.06em;
+    }
+
+    /* Main single clean responsive column */
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 max(18px, env(safe-area-inset-right)) 56px max(18px, env(safe-area-inset-left));
+    }
+
+    /* Hero - bare animated logo floating directly on background (zero box!) */
+    .hero {
+      padding: clamp(28px, 6vw, 56px) 0 clamp(36px, 6vw, 54px);
+      text-align: center;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-logo-wrap {
+      width: min(210px, 56vw);
+      margin: 0 auto 22px;
+      will-change: transform, opacity;
+      animation: gentle-float 5.5s ease-in-out infinite;
+    }
+    .hero-logo-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    @keyframes gentle-float {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -8px, 0); }
+    }
+
+    .m-body { fill: var(--orange); }
+    .m-bolt { fill: var(--bolt); animation: bolt-pulse 2.2s ease-in-out infinite; }
+    .m-arc { stroke: var(--orange); fill: none; }
+    .arc-in { animation: arc-wave 2s ease-in-out infinite; }
+    .arc-out { animation: arc-wave 2s ease-in-out 0.28s infinite; }
+    .m-pulse {
+      stroke: var(--text);
+      stroke-dasharray: 46 250;
+      stroke-dashoffset: 296;
+      animation: core-flow 2.5s linear infinite;
+    }
+    .m-seg { fill: var(--bolt); opacity: 0.2; }
+    .seg-1 { animation: seg-chase 2.2s ease-in-out infinite 0s; }
+    .seg-2 { animation: seg-chase 2.2s ease-in-out infinite 0.28s; }
+    .seg-3 { animation: seg-chase 2.2s ease-in-out infinite 0.56s; }
+    .seg-4 { animation: seg-chase 2.2s ease-in-out infinite 0.84s; }
+    .m-led { fill: var(--led); opacity: 0.28; }
+    .led-1 { animation: led-blink 1.5s ease-in-out infinite alternate 0.1s; }
+    .led-2 { animation: led-blink 1.5s ease-in-out infinite alternate 0.45s; }
+    .led-3 { animation: led-blink 1.5s ease-in-out infinite alternate 0.8s; }
+    .led-pwr { animation: led-breathe 2.2s ease-in-out infinite; }
+
+    @keyframes bolt-pulse { 0%, 100% { opacity: 0.8; } 50% { opacity: 1; } }
+    @keyframes arc-wave { 0%, 100% { opacity: 0.24; } 50% { opacity: 1; } }
+    @keyframes core-flow {
+      0% { stroke-dashoffset: 296; opacity: 0; }
+      14%, 84% { opacity: 0.9; }
+      100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+    @keyframes seg-chase { 0%, 100% { opacity: 0.2; } 30%, 58% { opacity: 1; } }
+    @keyframes led-blink { 0% { opacity: 0.25; } 100% { opacity: 1; } }
+    @keyframes led-breathe { 0%, 100% { opacity: 0.52; } 50% { opacity: 1; } }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(28px, 6.8vw, 44px);
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      line-height: 1.1;
+    }
+    .hero-sub {
+      margin: 12px auto 26px;
+      max-width: 470px;
+      font-size: clamp(14.5px, 2.6vw, 16.5px);
+      color: var(--muted);
+    }
+
+    .dl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: min(300px, 100%);
+      min-height: 52px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      background: var(--orange);
+      color: var(--on-orange);
+      text-decoration: none;
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      transition: transform 0.14s ease, opacity 0.14s ease;
+    }
+    .dl-btn:hover { opacity: 0.92; transform: translate3d(0, -1px, 0); }
+    .dl-btn:active { transform: scale(0.98); }
+    .dl-btn.is-pending { opacity: 0.72; cursor: default; pointer-events: none; }
+    .dl-note {
+      margin: 12px auto 0;
+      max-width: 420px;
+      font-size: 13px;
+      color: var(--orange);
+      font-weight: 600;
+    }
+    [hidden] { display: none !important; }
+
+    .dl-meta {
+      margin-top: 12px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .sha-row {
+      margin: 18px auto 0;
+      max-width: 500px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px 8px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+    }
+    .sha-label {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--orange);
+      flex-shrink: 0;
+    }
+    .sha-val {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      text-align: left;
+    }
+    .copy-btn {
+      border: 1px solid var(--line);
+      background: transparent;
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: border-color 0.14s ease, color 0.14s ease;
+    }
+    .copy-btn:hover { border-color: var(--orange); color: var(--orange); }
+
+    /* Clean Open Sections */
+    section.sec {
+      padding: clamp(32px, 6vw, 48px) 0;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 66px;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: clamp(20px, 4vw, 24px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 650px;
+    }
+
+    /* Smooth scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translate3d(0, 20px, 0);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.in { opacity: 1; transform: translate3d(0, 0, 0); }
+
+    /* Clean hairline feature list (no heavy nested boxes) */
+    .feat-list {
+      margin-top: 10px;
+    }
+    .feat-item {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 6px 20px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: baseline;
+    }
+    .feat-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .feat-item strong {
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+    .feat-item span {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Simple filter pills + clean chip grid */
+    .tabs {
+      display: inline-flex;
+      gap: 6px;
+      margin: 8px 0 16px;
+      flex-wrap: wrap;
+    }
+    .pill-btn {
+      min-height: 36px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+    .pill-btn.active {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: var(--on-orange);
+    }
+    .models {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .model {
+      padding: 11px 6px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      text-align: center;
+      font-family: var(--mono);
+    }
+    .model.hidden { display: none; }
+    .model b { display: block; font-size: 12px; font-weight: 700; }
+    .model small { display: block; margin-top: 2px; font-size: 10px; color: var(--orange); font-weight: 700; }
+
+    /* Simple 3-step install timeline */
+    .steps {
+      position: relative;
+      list-style: none;
+      margin: 14px 0 0;
+      padding: 0 0 0 34px;
+      display: grid;
+      gap: 16px;
+    }
+    .steps::before {
+      content: "";
+      position: absolute;
+      left: 10px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: var(--line);
+    }
+    .steps-fill {
+      position: absolute;
+      left: 10px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: var(--orange);
+      transform-origin: top center;
+      transform: scaleY(0);
+      will-change: transform;
+    }
+    .step { position: relative; }
+    .step-n {
+      position: absolute;
+      left: -34px;
+      top: 1px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid var(--line);
+      display: grid;
+      place-items: center;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 800;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .step.lit .step-n {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: var(--on-orange);
+    }
+    .step strong { display: block; font-size: 14.5px; }
+    .step span { font-size: 13.5px; color: var(--muted); }
+
+    /* Support row */
+    .support {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .support p { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+    .tg-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 44px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: border-color 0.14s ease, color 0.14s ease;
+    }
+    .tg-btn:hover { border-color: var(--orange); color: var(--orange); }
+
+    /* Legal tabs */
+    .legal-panel {
+      display: none;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .legal-panel.active { display: block; }
+    .legal-panel ul {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 7px;
+    }
+    .legal-panel a { color: var(--orange); text-decoration: none; }
+
+    /* Footer */
+    footer {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 20px max(18px, env(safe-area-inset-right)) max(30px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    footer a { text-decoration: none; color: var(--text); }
+    footer a:hover { color: var(--orange); }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 700px) {
+      .models { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .feat-item { grid-template-columns: 1fr; gap: 3px; }
+      .models { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .dl-btn { width: 100%; }
+      .tg-btn { width: 100%; }
+      .sha-row { border-radius: 14px; }
+    }
+    @media (max-width: 360px) {
+      h1 { font-size: 26px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+      .m-pulse { opacity: 0; }
+      .m-seg, .m-led { opacity: 0.85; }
+    }
+  </style>
+</head>
+<body id="top">
+  <div class="ausp" lang="hi">॥ श्री १ ॥</div>
+
+  <main>
+    <!-- Hero (NO box around logo!) -->
+    <section class="hero" aria-labelledby="hero-h">
+      <div class="hero-logo-wrap" id="hero-logo" aria-hidden="true">
+        <svg viewBox="76 34 328 264" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <mask id="base-cut">
+              <rect x="88" y="240" width="304" height="48" fill="#FFFFFF" />
+              <rect x="118" y="259.5" width="17" height="9" rx="2.5" fill="#000000" />
+              <rect x="139" y="259.5" width="17" height="9" rx="2.5" fill="#000000" />
+              <rect x="160" y="259.5" width="17" height="9" rx="2.5" fill="#000000" />
+              <rect x="181" y="259.5" width="17" height="9" rx="2.5" fill="#000000" />
+              <circle cx="312" cy="264" r="3" fill="#000000" />
+              <circle cx="325" cy="264" r="3" fill="#000000" />
+              <circle cx="338" cy="264" r="3" fill="#000000" />
+              <circle cx="355" cy="264" r="4.8" fill="#000000" />
+            </mask>
+          </defs>
+          <rect class="m-body" x="131" y="60" width="17" height="62" rx="8.5" transform="rotate(-9 139.5 118)" />
+          <rect class="m-body" x="332" y="60" width="17" height="62" rx="8.5" transform="rotate(9 340.5 118)" />
+          <path class="m-arc arc-in" d="M 191 72 A 28 28 0 0 0 191 108" stroke-width="6.5" stroke-linecap="round" />
+          <path class="m-arc arc-out" d="M 178 64 A 40 40 0 0 0 178 108" stroke-width="6.5" stroke-linecap="round" />
+          <path class="m-arc arc-in" d="M 289 72 A 28 28 0 0 1 289 108" stroke-width="6.5" stroke-linecap="round" />
+          <path class="m-arc arc-out" d="M 302 64 A 40 40 0 0 1 302 108" stroke-width="6.5" stroke-linecap="round" />
+          <polygon class="m-bolt" points="227,46 274,46 256,100 282,100 224,170 237,114 198,114" />
+          <path class="m-body" d="M 115.2 198.0 L 130 118 L 164 118 L 240 206 L 316 118 L 350 118 L 374 248 L 342 248 L 324 152 L 240 234 L 156 152 L 151.4 176.6 Z" />
+          <path class="m-body" d="M 106 248 L 113.4 208.0 L 149.5 186.7 L 138 248 Z" />
+          <path class="m-pulse" d="M 145 126 L 240 220 L 335 126" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+          <rect class="m-body" x="92" y="244" width="296" height="40" rx="20" mask="url(#base-cut)" />
+          <rect class="m-seg seg-1" x="118" y="259.5" width="17" height="9" rx="2.5" />
+          <rect class="m-seg seg-2" x="139" y="259.5" width="17" height="9" rx="2.5" />
+          <rect class="m-seg seg-3" x="160" y="259.5" width="17" height="9" rx="2.5" />
+          <rect class="m-seg seg-4" x="181" y="259.5" width="17" height="9" rx="2.5" />
+          <circle class="m-led led-1" cx="312" cy="264" r="3" />
+          <circle class="m-led led-2" cx="325" cy="264" r="3" />
+          <circle class="m-led led-3" cx="338" cy="264" r="3" />
+          <circle class="m-led led-pwr" cx="355" cy="264" r="4.8" />
+          <rect class="m-body" x="128" y="287" width="28" height="4" rx="2" />
+          <rect class="m-body" x="324" y="287" width="28" height="4" rx="2" />
+        </svg>
+      </div>
+
+      <h1 id="hero-h">MAXNET FLASHER</h1>
+      <div class="hero-ver" id="hero-ver" hidden></div>
+      <p class="hero-sub">Update, back up, restore, and recover supported home routers right from your Android phone.</p>
+
+      <a class="dl-btn is-pending" id="dl-link" href="#" aria-disabled="true">
+        <svg id="dl-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+          <path d="M12 3v12M7 10l5 5 5-5M5 20h14"/>
+        </svg>
+        <span id="dl-label">Checking release...</span>
+      </a>
+      <div class="dl-note" id="dl-note" hidden></div>
+      <div class="dl-meta" id="dl-meta" hidden></div>
+
+      <div class="sha-row" id="sha-row" role="group" aria-label="SHA-256 checksum" hidden>
+        <span class="sha-label">SHA-256</span>
+        <span class="sha-val" id="sha-text"></span>
+        <button class="copy-btn" id="copy-sha" type="button">Copy</button>
+      </div>
+    </section>
+
+    <section class="sec reveal" id="about">
+      <h2>What it is</h2>
+      <p class="lead">
+        A simple Android utility for managing supported Wi-Fi routers without a laptop or terminal commands. Everything required is already bundled offline, so switching Wi-Fi mid-setup never interrupts your work.
+      </p>
+    </section>
+
+    <section class="sec reveal" id="features">
+      <h2>What it does</h2>
+      <div class="feat-list">
+        <div class="feat-item">
+          <strong>Auto Detection</strong>
+          <span>Finds routers on your Wi-Fi and shows each model, chip platform, and running version.</span>
+        </div>
+        <div class="feat-item">
+          <strong>Install &amp; Update</strong>
+          <span>Checks files before writing and shows clean percentage progress with screen-awake support.</span>
+        </div>
+        <div class="feat-item">
+          <strong>Local .mnf Backups</strong>
+          <span>Saves full backups on your phone so you can store, share, or restore anytime.</span>
+        </div>
+        <div class="feat-item">
+          <strong>LAN Recovery</strong>
+          <span>Detects unresponsive routers over a local LAN link and guides safe recovery.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec reveal" id="models">
+      <h2>Supported platforms</h2>
+      <div class="tabs" role="tablist" aria-label="Filter platforms">
+        <button class="pill-btn active" type="button" data-filter="all" id="tab-all" role="tab" aria-selected="true">All (2)</button>
+        <button class="pill-btn" type="button" data-filter="mtk" id="tab-mtk" role="tab" aria-selected="false">MTK (1)</button>
+        <button class="pill-btn" type="button" data-filter="qcom" id="tab-qcom" role="tab" aria-selected="false">QCOM (1)</button>
+      </div>
+      <div class="models" id="models-grid">
+        <div class="model" data-soc="mtk"><b>MT7986A</b><small>MTK</small></div>
+        <div class="model" data-soc="qcom"><b>IPQ9574</b><small>QCOM</small></div>
+      </div>
+      <p style="margin-top:10px; font-size:0.86rem; color:var(--muted,#888);">For user-owned compatible hardware only. Not intended for ISP-locked, leased, or unauthorized devices.</p>
+    </section>
+
+    <section class="sec reveal" id="setup">
+      <h2>How to install</h2>
+      <ol class="steps" id="steps">
+        <li class="steps-fill" id="steps-fill" aria-hidden="true"></li>
+        <li class="step"><span class="step-n">1</span><strong>Download APK</strong><span>Tap the download button above and let the file finish saving.</span></li>
+        <li class="step"><span class="step-n">2</span><strong>Install on Android</strong><span>Open the downloaded file and allow installs from your browser.</span></li>
+        <li class="step"><span class="step-n">3</span><strong>Connect &amp; scan</strong><span>Join your router Wi-Fi, open the app, and swipe down to scan.</span></li>
+      </ol>
+    </section>
+
+    <section class="sec reveal" id="support">
+      <div class="support">
+        <div>
+          <h2 style="margin-bottom: 0;">Support &amp; Help</h2>
+          <p>Questions, setup help, or update notices on Telegram.</p>
+        </div>
+        <a class="tg-btn" id="tg-link" href="https://t.me/the_max_lab" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M21.9 4.2 18.7 19.3c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.3-.1-.5-.6-.2L6.2 13l-4.8-1.5c-1-.3-1.1-1 .2-1.5L20.5 2.7c.9-.3 1.6.2 1.4 1.5z"/>
+          </svg>
+          <span id="tg-label">t.me/the_max_lab</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="sec reveal" id="legal" style="border-bottom: none; padding-bottom: 12px;">
+      <h2>Policy, disclaimer &amp; copyright</h2>
+      <div class="tabs" role="tablist" aria-label="Legal info">
+        <button class="pill-btn active" type="button" data-legal="policy" role="tab" aria-selected="true">Policy</button>
+        <button class="pill-btn" type="button" data-legal="disclaimer" role="tab" aria-selected="false">Disclaimer</button>
+        <button class="pill-btn" type="button" data-legal="copyright" role="tab" aria-selected="false">Copyright</button>
+      </div>
+      <div class="legal-panel active" id="lg-policy" role="tabpanel">
+        <ul>
+          <li>This page sets zero tracking cookies or ads. Light and Dark mode follow your browser automatically.</li>
+          <li>Informational project page. Use strictly on compatible hardware you personally own or have permission to manage.</li>
+          <li>Use strictly on routers you own or have permission to manage, and always keep router power ON during every operation.</li>
+          <li>Keep router power ON and maintain a verified local backup before making software changes.</li>
+        </ul>
+      </div>
+      <div class="legal-panel" id="lg-disclaimer" role="tabpanel">
+        <ul>
+          <li>Software is provided &ldquo;as is&rdquo; without warranty of any kind.</li>
+          <li>Interrupting power during updates, restores, or recovery can damage device software. Keep a backup before making changes.</li>
+          <li>Model codes are listed strictly to confirm hardware compatibility.</li>
+        </ul>
+      </div>
+      <div class="legal-panel" id="lg-copyright" role="tabpanel">
+        <ul>
+          <li>&copy; 2027 MAXNET FLASHER by Mahendra Mali (Max). All rights reserved.</li>
+          <li>Proprietary software (All Rights Reserved). Copying, modifying, repackaging, redistributing, or reselling without written permission is prohibited.</li>
+          <li>Contact: <a href="mailto:ohmaxgit@gmail.com">ohmaxgit@gmail.com</a> &middot; <a id="cp-tg" href="https://t.me/the_max_lab" target="_blank" rel="noopener noreferrer">t.me/the_max_lab</a></li>
+        </ul>
+      </div>
+      <p style="margin-top: 14px; font-size: 0.88rem; color: var(--muted, #888); display: flex; flex-wrap: wrap; gap: 12px;">
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms &amp; Info</a>
+        <a href="./refund.html">Refund Policy</a>
+        <a href="./shipping.html">Delivery</a>
+        <a href="./contact.html">Contact Us</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <span>&copy; 2027 MAXNET FLASHER</span>
+    <span>
+      <a href="./privacy.html">Privacy</a> &middot;
+      <a href="./terms.html">Terms</a> &middot;
+      <a href="./refund.html">Refunds</a> &middot;
+      <a href="./shipping.html">Delivery</a> &middot;
+      <a href="./contact.html">Contact</a> &middot;
+      <a href="#top">Back to top &uarr;</a>
+    </span>
+  </footer>
+
+  <script>
+    (function () {
+      const docEl = document.documentElement;
+      const meta = document.getElementById('theme-meta');
+      const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const darkMq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
+
+      function syncThemeColor() {
+        meta.setAttribute('content', darkMq && darkMq.matches ? '#0B0B0D' : '#FBF9F5');
+      }
+      syncThemeColor();
+      if (darkMq && darkMq.addEventListener) darkMq.addEventListener('change', syncThemeColor);
+
+      /* SHA-256 copy */
+      const shaEl = document.getElementById('sha-text');
+      const copyBtn = document.getElementById('copy-sha');
+      copyBtn.addEventListener('click', function () {
+        const txt = shaEl.textContent.trim();
+        const done = function () {
+          copyBtn.textContent = 'Copied';
+          setTimeout(function () { copyBtn.textContent = 'Copy'; }, 1500);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(done).catch(done);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = txt;
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (_) {}
+          document.body.removeChild(ta);
+          done();
+        }
+      });
+
+      /* Cached-geometry hero fade + timeline fill */
+      const heroLogo = document.getElementById('hero-logo');
+      const stepsEl = document.getElementById('steps');
+      const sFill = document.getElementById('steps-fill');
+      const stepNodes = Array.from(document.querySelectorAll('.step'));
+      let sTop = 0, sH = 1, vh = window.innerHeight, raf = 0;
+
+      function measure() {
+        vh = window.innerHeight;
+        if (stepsEl) {
+          const r = stepsEl.getBoundingClientRect();
+          sTop = r.top + window.scrollY;
+          sH = Math.max(1, r.height);
+        }
+      }
+      function paint() {
+        raf = 0;
+        const sy = window.scrollY;
+        if (heroLogo && !reduced) {
+          const p = Math.min(1, Math.max(0, sy / 420));
+          heroLogo.style.opacity = (1 - p * 0.4).toFixed(3);
+        }
+        if (sFill) {
+          const tp = Math.min(1, Math.max(0, (sy + vh * 0.78 - sTop) / sH));
+          sFill.style.transform = 'scaleY(' + tp.toFixed(4) + ')';
+          for (let i = 0; i < stepNodes.length; i++) {
+            stepNodes[i].classList.toggle('lit', tp >= (i + 0.12) / stepNodes.length);
+          }
+        }
+      }
+      function onScroll() { if (!raf) raf = requestAnimationFrame(paint); }
+
+      /* Scroll reveal */
+      const io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            en.target.classList.add('in');
+            io.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+      document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+
+      /* Model filter tabs */
+      const mBtns = Array.from(document.querySelectorAll('[data-filter]'));
+      const mCards = Array.from(document.querySelectorAll('.model'));
+      mBtns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          const f = b.getAttribute('data-filter');
+          mBtns.forEach(function (x) {
+            const on = x === b;
+            x.classList.toggle('active', on);
+            x.setAttribute('aria-selected', on ? 'true' : 'false');
+          });
+          mCards.forEach(function (c) {
+            c.classList.toggle('hidden', f !== 'all' && c.getAttribute('data-soc') !== f);
+          });
+          measure();
+          onScroll();
+        });
+      });
+
+      /* Legal tabs */
+      const lBtns = Array.from(document.querySelectorAll('[data-legal]'));
+      const lPanels = {
+        policy: document.getElementById('lg-policy'),
+        disclaimer: document.getElementById('lg-disclaimer'),
+        copyright: document.getElementById('lg-copyright')
+      };
+      lBtns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          const k = b.getAttribute('data-legal');
+          lBtns.forEach(function (x) {
+            const on = x === b;
+            x.classList.toggle('active', on);
+            x.setAttribute('aria-selected', on ? 'true' : 'false');
+          });
+          Object.keys(lPanels).forEach(function (key) {
+            lPanels[key].classList.toggle('active', key === k);
+          });
+          measure();
+          onScroll();
+        });
+      });
+
+      window.addEventListener('resize', function () { measure(); onScroll(); }, { passive: true });
+      window.addEventListener('scroll', onScroll, { passive: true });
+      measure();
+      paint();
+
+      /* Single source of truth: edit ONLY docs/app.json for every future release! */
+      function renderModels(mtk, qcom, activeFilter) {
+        const grid = document.getElementById('models-grid');
+        if (!grid) return;
+        const all = (mtk || []).map(function (id) { return { id: id, soc: 'mtk', label: 'MTK' }; })
+          .concat((qcom || []).map(function (id) { return { id: id, soc: 'qcom', label: 'QCOM' }; }));
+        if (!all.length) return;
+        grid.innerHTML = '';
+        all.forEach(function (m) {
+          const d = document.createElement('div');
+          d.className = 'model' + (activeFilter !== 'all' && m.soc !== activeFilter ? ' hidden' : '');
+          d.setAttribute('data-soc', m.soc);
+          const b = document.createElement('b');
+          b.textContent = m.id;
+          const sm = document.createElement('small');
+          sm.textContent = m.label;
+          d.appendChild(b);
+          d.appendChild(sm);
+          grid.appendChild(d);
+        });
+        document.getElementById('tab-all').textContent = 'All (' + all.length + ')';
+        document.getElementById('tab-mtk').textContent = 'MTK (' + (mtk || []).length + ')';
+        document.getElementById('tab-qcom').textContent = 'QCOM (' + (qcom || []).length + ')';
+        mCards.length = 0;
+        Array.from(grid.querySelectorAll('.model')).forEach(function (el) { mCards.push(el); });
+      }
+
+      const heroVer = document.getElementById('hero-ver');
+      const dlLink = document.getElementById('dl-link');
+      const dlIco = document.getElementById('dl-ico');
+      const dlLabel = document.getElementById('dl-label');
+      const dlNote = document.getElementById('dl-note');
+      const dlMeta = document.getElementById('dl-meta');
+      const shaRow = document.getElementById('sha-row');
+
+      function setDownloadUnavailable(label, message, hideVersion) {
+        dlLink.href = '#';
+        dlLink.removeAttribute('download');
+        dlLink.setAttribute('aria-disabled', 'true');
+        dlLink.classList.add('is-pending');
+        dlIco.hidden = true;
+        dlLabel.textContent = label;
+        dlMeta.textContent = '';
+        dlMeta.hidden = true;
+        shaEl.textContent = '';
+        shaRow.hidden = true;
+        if (hideVersion) heroVer.hidden = true;
+        if (message) {
+          dlNote.textContent = message;
+          dlNote.hidden = false;
+        } else {
+          dlNote.hidden = true;
+        }
+      }
+
+      function setDownloadAvailable(url, version, metaParts, sha) {
+        if (version) {
+          const cleanVer = String(version).trim().replace(/^v/i, '');
+          heroVer.textContent = 'v' + cleanVer;
+          heroVer.hidden = false;
+        }
+        dlLink.href = url;
+        dlLink.setAttribute('download', '');
+        dlLink.removeAttribute('aria-disabled');
+        dlLink.classList.remove('is-pending');
+        dlIco.hidden = false;
+        dlLabel.textContent = 'Download APK';
+        dlNote.hidden = true;
+        if (metaParts && metaParts.length) {
+          dlMeta.textContent = metaParts.join(' \u00b7 ');
+          dlMeta.hidden = false;
+        } else {
+          dlMeta.hidden = true;
+        }
+        if (sha) {
+          shaEl.textContent = sha;
+          shaRow.hidden = false;
+        } else {
+          shaEl.textContent = '';
+          shaRow.hidden = true;
+        }
+      }
+
+      fetch('./app.json', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (cfg) {
+          if (!cfg) {
+            setDownloadUnavailable('Not Available Now', 'Release info could not be loaded. Check back soon.', true);
+            return;
+          }
+
+          const name = (cfg.name || 'MAXNET FLASHER').trim();
+          const cfgVer = (cfg.version || '').trim().replace(/^v/i, '');
+          const status = String(cfg.status || 'available').trim().toLowerCase();
+          const customMsg = (cfg.status_message || '').trim();
+
+          if (cfg.support_url) {
+            const cleanTg = cfg.support_url.replace(/^https?:\/\//i, '');
+            const tgLink = document.getElementById('tg-link');
+            const tgLabel = document.getElementById('tg-label');
+            const cpTg = document.getElementById('cp-tg');
+            if (tgLink) tgLink.href = cfg.support_url;
+            if (tgLabel) tgLabel.textContent = cleanTg;
+            if (cpTg) { cpTg.href = cfg.support_url; cpTg.textContent = cleanTg; }
+          }
+
+          if (cfg.models) {
+            const cur = (document.querySelector('[data-filter].active') || {}).getAttribute
+              ? document.querySelector('[data-filter].active').getAttribute('data-filter')
+              : 'all';
+            renderModels(cfg.models.mtk, cfg.models.qcom, cur);
+          }
+
+          if (status === 'updating') {
+            document.title = name + ' - Updating';
+            setDownloadUnavailable('Updating...', customMsg || 'App is currently being updated. Check back soon.', true);
+            measure(); onScroll();
+            return;
+          }
+          if (status === 'maintenance') {
+            document.title = name + ' - Maintenance';
+            setDownloadUnavailable('Under Maintenance', customMsg || 'Temporarily unavailable for maintenance.', true);
+            measure(); onScroll();
+            return;
+          }
+          if (status === 'unavailable' || status === 'disabled' || status === 'offline') {
+            document.title = name + ' - Not Available';
+            setDownloadUnavailable('Not Available Now', customMsg || 'No release is available right now. Check back soon.', true);
+            measure(); onScroll();
+            return;
+          }
+
+          const fallbackMeta = [];
+          if (cfg.size) fallbackMeta.push(cfg.size);
+          if (cfg.min_android) fallbackMeta.push('Android ' + cfg.min_android);
+          if (cfg.release_date) fallbackMeta.push('Released ' + cfg.release_date);
+          const fallbackUrl = (cfg.download_url || '').trim();
+          const repo = (cfg.github_repo || '').trim();
+
+          function useFallback() {
+            if (!fallbackUrl) {
+              document.title = name + ' - Not Available';
+              setDownloadUnavailable('Not Available Now', customMsg || 'No release is available right now. Check back soon.', true);
+            } else {
+              if (cfgVer) document.title = name + ' v' + cfgVer + ' - Android Router Utility';
+              setDownloadAvailable(fallbackUrl, cfgVer, fallbackMeta, cfg.sha256 || '');
+            }
+            measure(); onScroll();
+          }
+
+          if (!repo) {
+            useFallback();
+            return;
+          }
+
+          /* Live GitHub Releases check: hides MB / Android / Release / SHA if release or APK is missing! */
+          fetch('https://api.github.com/repos/' + repo + '/releases/latest', { cache: 'no-store' })
+            .then(function (rr) {
+              if (rr.status === 404) {
+                document.title = name + ' - Not Available';
+                setDownloadUnavailable('Not Available Now', customMsg || 'No release is available right now. Check back soon.', true);
+                measure(); onScroll();
+                return null;
+              }
+              if (!rr.ok) {
+                useFallback();
+                return null;
+              }
+              return rr.json();
+            })
+            .then(function (rel) {
+              if (!rel) return;
+              const assets = Array.isArray(rel.assets) ? rel.assets : [];
+              const apk = assets.find(function (a) { return a.name === 'maxnet-flasher-latest.apk'; }) ||
+                assets.find(function (a) { return String(a.name || '').toLowerCase().endsWith('.apk'); });
+              if (!apk || !apk.browser_download_url) {
+                document.title = name + ' - Not Available';
+                setDownloadUnavailable('Not Available Now', customMsg || 'No APK file found in the latest release.', true);
+                measure(); onScroll();
+                return;
+              }
+              const liveVer = String(rel.tag_name || cfgVer || '').trim().replace(/^v/i, '');
+              const liveSize = apk.size ? (apk.size / 1048576).toFixed(1) + ' MB' : (cfg.size || '');
+              const liveDate = rel.published_at ? String(rel.published_at).slice(0, 10) : (cfg.release_date || '');
+              const liveMeta = [];
+              if (liveSize) liveMeta.push(liveSize);
+              if (cfg.min_android) liveMeta.push('Android ' + cfg.min_android);
+              if (liveDate) liveMeta.push('Released ' + liveDate);
+              const shaMatch = (!cfgVer || liveVer === cfgVer) ? (cfg.sha256 || '') : '';
+              if (liveVer) document.title = name + ' v' + liveVer + ' - Android Router Utility';
+              setDownloadAvailable(apk.browser_download_url, liveVer, liveMeta, shaMatch);
+              measure(); onScroll();
+            })
+            .catch(function () {
+              useFallback();
+            });
+        })
+        .catch(function () {
+          setDownloadUnavailable('Not Available Now', 'Release info could not be loaded. Check back soon.', true);
+        });
+    })();
+  </script>
+</body>
+</html>

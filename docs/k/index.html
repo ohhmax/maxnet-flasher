@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0a0a">
+<title>MAXNET FLASHER</title>
+<style>
+*{-webkit-tap-highlight-color:transparent;box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0a0a0a;color:#fff;font:16px system-ui}
+main{width:85%;max-width:340px;text-align:center}
+div{padding:14px;background:#181818;border:1px solid #292929;border-radius:10px;overflow-wrap:anywhere;margin-bottom:12px;font-family:ui-monospace,Menlo,monospace;font-size:14px}
+button{width:100%;padding:13px;border:1px solid #333;border-radius:30px;background:#fff;color:#000;font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<div id="a">N/A</div>
+<button id="b" type="button">Copy</button>
+</main>
+<script>
+const p = new URLSearchParams(location.search);
+const c = (p.get('c') || p.get('code') || '').trim();
+const a = document.getElementById('a');
+const b = document.getElementById('b');
+a.textContent = c || 'N/A';
+b.onclick = () => {
+  if (!c) return;
+  const done = () => { b.textContent = 'Copied'; setTimeout(() => b.textContent = 'Copy', 1500); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(c).then(done).catch(done);
+  } else {
+    const t = document.createElement('textarea');
+    t.value = c; t.style.position = 'fixed'; t.style.left = '-9999px';
+    document.body.appendChild(t); t.select();
+    try { document.execCommand('copy'); } catch (_) {}
+    document.body.removeChild(t); done();
+  }
+};
+if (c) setTimeout(() => location.replace('mnkey://k?c=' + encodeURIComponent(c)), 120);
+</script>
+</body>
+</html>
